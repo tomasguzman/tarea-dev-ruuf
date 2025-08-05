@@ -5,7 +5,7 @@ import json
 def panel_no_rotate(p_w: int, p_h: int,
                     r_w: int, r_h: int) -> int:
     
-    total_panels= int(p_w/r_w)*int(p_h/r_h)
+    total_panels= int(r_w/p_w)*int(r_h/p_h)
     return total_panels
 
 def panel_one_rotation(p_w: int, p_h: int,
@@ -34,15 +34,6 @@ def calculate_panels(p_w: int, p_h: int,
     rotated=panel_one_rotation(p_h, p_w, r_w, r_h)
 
     return max(normal,rotated)
-
-
-
-
-
-
-    
-    return 0
-
 
 def run_tests() -> None:
     with open('test_cases.json', 'r') as f:
