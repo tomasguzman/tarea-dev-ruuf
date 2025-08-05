@@ -34,7 +34,11 @@ Tu solución debe pasar los siguientes casos de prueba:
 
 ## 📝 Tu Solución
 
-Explica acá
+La solucion se efectuo por capas, para rehusarlas mas adelanta de ser necesario, primero el caso donde uno rellenaba todo el roof sin ninguna rotacion de los paneles.
+
+Luego el caso donde uno rellenaba todo sin rotaciones y luego rotaba para el espacio sobrante (mirabamos si sobraba mas largo o ancho y trabajabamos sobre el espacio mas grande)
+
+Finalmente para desarrollar el problema usamos el punto anterior, primero con paneles inicialmente sin rotar y luego rotados, tras ello retornamos el valor maximo que era lo pedido.
 
 ---
 
@@ -43,14 +47,14 @@ Explica acá
 Si completaste alguno de los ejercicios bonus, explica tu solución aquí:
 
 ### Bonus Implementado
-*[Indica cuál bonus implementaste: Opción 1 (techo triangular) o Opción 2 (rectángulos superpuestos)]*
-
+Implementamos el bonus triangular.(Bonus 1)
 
 
 
 ### Explicación del Bonus
-*[Explica cómo adaptaste tu algoritmo para resolver el bonus]*
+(no fue necesario modificar nuestras funciones anteriores, agregamos una nueva que hacia uso de ellas simplemente)
 
+Seguimos con el proceso anterior de las capas, como estaba ya todo bien formado, simplemente recorrimos el triangulo desde su base (por su estructura isoceles era el mejor punto donde partir, si hubieramos partido desde lo mas alto si o si hubiera sido peor o igual que el resultado desde la base), segmentandolo en rectangulos (como el calculo de area de una derivada), tras hacer el recorrido retornamos el resultado.
 
 
 
@@ -58,5 +62,6 @@ Si completaste alguno de los ejercicios bonus, explica tu solución aquí:
 
 ## 🤔 Supuestos y Decisiones
 
-*[Si tuviste que tomar algún supuesto o decisión de diseño, explícalo aquí]*
+Acorte el nombre de las variables, pues la forma en que se veian me estaba confundiendo mas que la complejidad del codigo como tal (en un ambiente real posiblemente las hubiera dejado igual)
 
+Copie todo el repositorio de su github aunque solo desarrolle en la carpeta junior/python, pense en solo copiar esa carpeta, pero queria mantener el historial de actualizaciones del repositorio entero.
