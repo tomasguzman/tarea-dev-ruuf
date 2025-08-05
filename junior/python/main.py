@@ -1,11 +1,22 @@
 from typing import List, Tuple, Dict
 import json
 
+#Funcino Auxiliar
+def panel_in_space(panel_width: int, panel_height: int,
+                    roof_width: int, roof_height: int) -> int:
+    
+    total_panels= int(panel_width/roof_width)*int(panel_height/roof_height)
+    return total_panels
+
 
 def calculate_panels(panel_width: int, panel_height: int, 
                     roof_width: int, roof_height: int) -> int:
     
-    # Implementa acá tu solución
+    # Estimo que la orientacion del grueso de paneles es reelevante,
+    # asi que deberiamos probar rellenar todo en ambas direcciones y el espacio restante rellenarlo
+    # si es posible, para no sobre complicar el codigo haremos ambos casos y luego retornaremos el max panels entre ambos
+
+        
     
     return 0
 
