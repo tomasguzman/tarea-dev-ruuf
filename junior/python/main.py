@@ -1,7 +1,7 @@
 from typing import List, Tuple, Dict
 import json
 
-#Auxiliar function how many panels fit without rotations
+#Funcion auxiliar para no repetir codigo
 def panel_no_rotate(p_w: int, p_h: int,
                     r_w: int, r_h: int) -> int:
     
@@ -13,7 +13,7 @@ def panel_one_rotation(p_w: int, p_h: int,
     
     total_panels=panel_no_rotate(p_w, p_h,r_w, r_h)
 
-    #We look where we get the missing space (in width or length)
+    #Miramos en donde nos sobra espacio para meter la version del panel rotada
     if r_w%p_w<=r_h%p_h:
         new_size=r_h%p_h
         total_rest=panel_no_rotate(p_h,p_w,r_w,new_size)
@@ -34,6 +34,27 @@ def calculate_panels(p_w: int, p_h: int,
     rotated=panel_one_rotation(p_h, p_w, r_w, r_h)
 
     return max(normal,rotated)
+
+# Entiendo que debo viajar por este triangulo cuadrado por cuadrado desde su base, pues es la mejor forma
+# de no perder espacio util (partir de su cuspide no tiene sentido, asi que.)
+def calculate_panels_triangle(p_w: int, p_h: int, 
+                              base: int, height: int) -> int:
+    total = 0
+    y = 0
+
+    #Avanzamos a lo largo del triangulo rellenandolo (area rectangular por area rectangular)
+    while y + p_h <= height:
+        current_height = y + p_h
+        width_here = int(base * (current_height / height))
+
+        normal = panel_one_rotation(p_w, p_h, width_here, p_h)
+        rotated = panel_one_rotation(p_h, p_w, width_here, p_h)
+
+        total += max(normal, rotated)
+        y += p_h
+
+    return total
+
 
 def run_tests() -> None:
     with open('test_cases.json', 'r') as f:
